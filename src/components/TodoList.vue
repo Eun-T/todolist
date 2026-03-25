@@ -19,7 +19,7 @@ export default {
   methods: {
     isComplete(isCompleted){
       // console.log(isCompleted);
-      
+      this.$emit('add-complete',isCompleted)
     }
   },
 };

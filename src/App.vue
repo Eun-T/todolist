@@ -6,7 +6,7 @@
     <div class="card card-default panel-borderless">
       <div class="card-body">
         <InputTodo :todoList="todoList" @add-todo="isClicked" />
-        <TodoList :todoList="todoList" />
+        <TodoList :todoList="todoList" @add-complete="isCom"/>
       </div>
     </div>
   </div>
@@ -23,7 +23,11 @@ export default {
     isClicked(doing){
       this.todoList.push({id:ts+(this.todoList.length), todo: `${doing}`, completed: false})
       console.log(this.todoList);
-    }
+    },
+    isCom(isCompleted){
+      console.log(isCompleted);
+      this.todoList
+    },
   },
   data() {
     return {

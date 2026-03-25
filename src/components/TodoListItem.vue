@@ -21,7 +21,6 @@ export default {
   methods: {
     onChange(e) {
       this.isCompleted = e.target.checked;
-      console.log(this.isCompleted);
       this.$emit('add-complete',this.isCompleted)
     },
   },
