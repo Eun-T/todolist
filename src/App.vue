@@ -6,7 +6,7 @@
     <div class="card card-default panel-borderless">
       <div class="card-body">
         <InputTodo :todoList="todoList" @add-todo="isClicked" />
-        <TodoList :todoList="todoList" @add-complete="isCom"/>
+        <TodoList :todoList="todoList" @add-complete="isCom" @deleteTodo="deletedTodo"/>
       </div>
     </div>
   </div>
@@ -28,6 +28,11 @@ export default {
       console.log(isCompleted);
       this.todoList
     },
+    deletedTodo(idx){
+      let f = this.todoList.findIndex(u => u.id === idx)
+      this.todoList.splice(f,1)
+      
+    }
   },
   data() {
     return {

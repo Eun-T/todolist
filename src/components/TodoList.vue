@@ -2,7 +2,7 @@
   <div class="row">
     <div class="col">
       <ul class="list-group">
-        <TodoListItem @add-complete="isComplete" v-for="(list, i) in todoList" :key="i" :todoList="list, i"/>
+        <TodoListItem @delete-todo="deleteTodo" @add-complete="isComplete" v-for="(list, i) in todoList" :key="i" :todoList="list, i"/>
       </ul>
     </div>
   </div>
@@ -20,6 +20,10 @@ export default {
     isComplete(isCompleted){
       // console.log(isCompleted);
       this.$emit('add-complete',isCompleted)
+    },
+    deleteTodo(id){
+      // console.log(id)
+      this.$emit('delete-todo',id)
     }
   },
 };

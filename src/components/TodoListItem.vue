@@ -1,18 +1,14 @@
 <template>
   <li class="list-group-item">
-    <input
-      type="checkbox"
-      class="pointer me-3"
-      @change="onChange"
-    />
+    <input type="checkbox" class="pointer me-3" @change="onChange" />
     <span></span>
     <span class="pointer"> {{ todoList.todo }} </span>
-    <span class="float-end badge bg-secondary pointer">삭제</span>
+    <span class="float-end badge bg-secondary pointer" @click="$emit('delete-todo',todoList.id)">삭제</span>
   </li>
 </template>
 <script>
 export default {
-  name: 'TodoListItem',
+  name: "TodoListItem",
   data() {
     return {
       isCompleted: true,
@@ -21,9 +17,9 @@ export default {
   methods: {
     onChange(e) {
       this.isCompleted = e.target.checked;
-      this.$emit('add-complete',this.isCompleted)
+      this.$emit("add-complete", this.isCompleted);
     },
   },
-  props: ['todoList'],
+  props: ["todoList"],
 };
 </script>
