@@ -4,6 +4,7 @@
       <div class="title">:: Todolist App</div>
     </div>
     <div class="card card-default panel-borderless">
+      전체 리스트 : {{ totalList }}
       <div class="card-body">
         <InputTodo :todoList="todoList" @add-todo="isClicked" />
         <TodoList :todoList="todoList" @add-complete="isCom" @deleteTodo="deletedTodo"/>
@@ -18,11 +19,16 @@ import InputTodo from './components/InputTodo.vue';
 let ts = new Date().getTime();
 export default {
   name: 'App',
+  computed: {
+    totalList() {
+      return this.todoList.length
+    },
+  },
   components: { InputTodo, TodoList },
   methods: {
     isClicked(doing){
       this.todoList.push({id:ts+(this.todoList.length), todo: `${doing}`, completed: false})
-      console.log(this.todoList);
+      doing = ""
     },
     isCom(isCompleted){
       console.log(isCompleted);
